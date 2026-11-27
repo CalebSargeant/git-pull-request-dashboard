@@ -26,8 +26,10 @@ spec:
       labels:
         app: oauth2-proxy
     spec:
+      # Pin to the native-cloud tier (OCI free-tier ARM workers ff-oci1/ff-oci2)
+      # alongside the dashboard it fronts.
       nodeSelector:
-        node-role.kubernetes.io/worker: ""
+        topology.sargeant.co/tier: native-cloud
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
